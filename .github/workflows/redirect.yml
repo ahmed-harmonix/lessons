@@ -1,0 +1,67 @@
+name: Old links redirect
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/redirect.yml'
+
+concurrency:
+  group: redirect-404
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write 404.html
+        run: |
+          set -euo pipefail
+          base64 -d > 404.html <<'B64'
+          PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImFyIiBkaXI9InJ0bCI+CjxoZWFkPgo8bWV0YSBjaGFyc2V0PSJ1dGYtOCI+Cjxt
+          ZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsaW5pdGlhbC1zY2FsZT0xIj4KPHRpdGxlPtin
+          2YbYqtmC2YTZhtinIOKAlCBNdXNlPC90aXRsZT4KPHNjcmlwdD4KKGZ1bmN0aW9uICgpIHsKICB2YXIgcGF0aCA9IGxvY2F0aW9u
+          LnBhdGhuYW1lLnJlcGxhY2UoL15cL2xlc3NvbnMoPz1cL3wkKS8sICcnKTsKICBpZiAoIXBhdGggfHwgcGF0aCA9PT0gJy8nKSBw
+          YXRoID0gJy8nOwogIHZhciB0YXJnZXQgPSAnaHR0cHM6Ly9tdXNlLWVkdS5naXRodWIuaW8nICsgcGF0aCArIGxvY2F0aW9uLnNl
+          YXJjaCArIGxvY2F0aW9uLmhhc2g7CiAgd2luZG93Ll9fTVVTRV9UQVJHRVQgPSB0YXJnZXQ7CiAgZG9jdW1lbnQud3JpdGUoJzxt
+          ZXRhIGh0dHAtZXF1aXY9InJlZnJlc2giIGNvbnRlbnQ9IjA7dXJsPScgKyB0YXJnZXQucmVwbGFjZSgvIi9nLCAnJTIyJykgKyAn
+          Ij4nKTsKICBzZXRUaW1lb3V0KGZ1bmN0aW9uICgpIHsgdHJ5IHsgbG9jYXRpb24ucmVwbGFjZSh0YXJnZXQpOyB9IGNhdGNoIChl
+          KSB7IH0gfSwgNjApOwp9KSgpOwo8L3NjcmlwdD4KPHN0eWxlPgpodG1sLGJvZHl7bWFyZ2luOjA7aGVpZ2h0OjEwMCV9CmJvZHl7
+          YmFja2dyb3VuZDojMTQxMDBlO2NvbG9yOiNmNGVjZTA7Zm9udC1mYW1pbHk6VGFqYXdhbCxzeXN0ZW0tdWksLWFwcGxlLXN5c3Rl
+          bSwiU2Vnb2UgVUkiLHNhbnMtc2VyaWY7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcjtwYWRkaW5nOjI0cHg7dGV4dC1h
+          bGlnbjpjZW50ZXJ9Ci5ib3h7bWF4LXdpZHRoOjQzMHB4fQouaWN7d2lkdGg6NjRweDtoZWlnaHQ6NjRweDttYXJnaW46MCBhdXRv
+          IDE4cHg7Ym9yZGVyLXJhZGl1czoyMHB4O2Rpc3BsYXk6Z3JpZDtwbGFjZS1pdGVtczpjZW50ZXI7YmFja2dyb3VuZDpsaW5lYXIt
+          Z3JhZGllbnQoMTUwZGVnLCNmOGU3YmQsI2RjYjI2Yik7Y29sb3I6IzI0MWEwOTtmb250LXNpemU6MjZweH0KaDF7Zm9udC1zaXpl
+          OjIwcHg7bWFyZ2luOjAgMCAxMHB4O2NvbG9yOiNmMGMxNjl9CnB7Zm9udC1zaXplOjE0cHg7bGluZS1oZWlnaHQ6MS45O2NvbG9y
+          OiNjYmI4OWM7bWFyZ2luOjAgMCAxOHB4fQphe2Rpc3BsYXk6aW5saW5lLWJsb2NrO3BhZGRpbmc6MTBweCAxOHB4O2JvcmRlci1y
+          YWRpdXM6OTk5cHg7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTUwZGVnLCNmOGU3YmQsI2RjYjI2Yik7Y29sb3I6IzI0MWEw
+          OTtmb250LXdlaWdodDo3MDA7dGV4dC1kZWNvcmF0aW9uOm5vbmU7Zm9udC1zaXplOjE0cHh9Cjwvc3R5bGU+CjwvaGVhZD4KPGJv
+          ZHk+CjxkaXYgY2xhc3M9ImJveCI+CjxkaXYgY2xhc3M9ImljIj7ihqo8L2Rpdj4KPGgxPtin2YTZhdmI2YLYuSDYp9iq2YbZgtmE
+          PC9oMT4KPHA+2LXZgdit2KfYqiDYp9mE2K/YsdmI2LMg2KjZgtiqINi52YTZiSDYp9mE2LnZhtmI2KfZhiDYp9mE2KzYr9mK2K8u
+          INio2YbYrdmI2ZHZhNmDINiv2YTZiNmC2KrZiuKApjwvcD4KPGEgaWQ9ImdvIiBocmVmPSJodHRwczovL211c2UtZWR1LmdpdGh1
+          Yi5pby8iPtix2YjYrSDZhNmE2YXZiNmC2Lkg2KfZhNis2K/ZitivPC9hPgo8L2Rpdj4KPHNjcmlwdD4KdHJ5IHsgdmFyIHQgPSB3
+          aW5kb3cuX19NVVNFX1RBUkdFVDsgaWYgKHQpIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdnbycpLmhyZWYgPSB0OyB9IGNhdGNo
+          IChlKSB7IH0KPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgo=
+          B64
+          wc -c 404.html
+          grep -c 'muse-edu.github.io' 404.html
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "muse-bot"
+          git config user.email "muse-bot@users.noreply.github.com"
+          git add 404.html
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "old links: redirect 404 to muse-edu.github.io"
+          git checkout -B main || git checkout -B master
+          BR=$(git rev-parse --abbrev-ref HEAD)
+          for i in 1 2 3; do
+            if git push origin "$BR"; then echo "pushed on attempt $i"; exit 0; fi
+            echo "attempt $i failed, syncing"
+            git pull --rebase --autostash origin "$BR"
+          done
+          exit 1
