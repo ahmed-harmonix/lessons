@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>انتقلنا — Muse</title>
+<script>
+(function () {
+  var path = location.pathname.replace(/^\/lessons(?=\/|$)/, '');
+  if (!path || path === '/') path = '/';
+  var target = 'https://muse-edu.github.io' + path + location.search + location.hash;
+  window.__MUSE_TARGET = target;
+  document.write('<meta http-equiv="refresh" content="0;url=' + target.replace(/"/g, '%22') + '">');
+  setTimeout(function () { try { location.replace(target); } catch (e) { } }, 60);
+})();
+</script>
+<style>
+html,body{margin:0;height:100%}
+body{background:#14100e;color:#f4ece0;font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px;text-align:center}
+.box{max-width:430px}
+.ic{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(150deg,#f8e7bd,#dcb26b);color:#241a09;font-size:26px}
+h1{font-size:20px;margin:0 0 10px;color:#f0c169}
+p{font-size:14px;line-height:1.9;color:#cbb89c;margin:0 0 18px}
+a{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(150deg,#f8e7bd,#dcb26b);color:#241a09;font-weight:700;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="ic">↪</div>
+<h1>الموقع اتنقل</h1>
+<p>صفحات الدروس بقت على العنوان الجديد. بنحوّلك دلوقتي…</p>
+<a id="go" href="https://muse-edu.github.io/">روح للموقع الجديد</a>
+</div>
+<script>
+try { var t = window.__MUSE_TARGET; if (t) document.getElementById('go').href = t; } catch (e) { }
+</script>
+</body>
+</html>
